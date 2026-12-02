@@ -31,6 +31,22 @@
     .day { color: var(--gold); font-weight: 700; }
     footer { margin-top: 48px; font-size: 14px; color: #8E8A82; }
     footer a { color: var(--gold); }
+    .more { margin-left: auto; color: #8E8A82; font-size: 0.9em; }
+    .lightbox { position: fixed; inset: 0; background: rgba(8,10,12,.94); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 56px 72px 32px; z-index: 10; }
+    .lightbox.on { display: flex; }
+    .lightbox img { max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 3px; }
+    .lb-bar { display: flex; align-items: center; gap: 16px; font-size: 18px; color: var(--muted); }
+    .lb-bar .day { font-size: 18px; }
+    .lightbox button { background: none; border: 1px solid var(--rule); color: var(--text); font: inherit; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+    .lightbox button:hover { border-color: var(--gold); color: var(--gold); }
+    .lightbox button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .lb-close { position: absolute; top: 16px; right: 16px; }
+    .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: 12px; } .lb-next { right: 12px; }
+    .lb-dots { display: flex; gap: 8px; }
+    .lb-dots span { width: 8px; height: 8px; border-radius: 50%; background: #3A4046; }
+    .lb-dots span.on { background: var(--gold); }
+    @media (max-width: 720px) { .lightbox { padding: 64px 12px 24px; } .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; } }
     @media (max-width: 720px) {
       .row { flex-direction: column; }
       figure { flex: none !important; }
@@ -48,30 +64,65 @@
   </header>
   <section class="grid">
     <div class="row">
-      <figure style="flex: 1.333 1 0"><a href="maps/d02.gif" target="_blank"><img src="maps/d02.gif" alt="Day 02 map: Lines" loading="lazy"></a><figcaption><span class="day">02</span><span>Lines</span></figcaption></figure>
-      <figure style="flex: 2.405 1 0"><a href="maps/d03.jpg" target="_blank"><img src="maps/d03.jpg" alt="Day 03 map: Polygons" loading="lazy"></a><figcaption><span class="day">03</span><span>Polygons</span></figcaption></figure>
-      <figure style="flex: 1.5 1 0"><a href="maps/d06.jpg" target="_blank"><img src="maps/d06.jpg" alt="Day 06 map: Vintage" loading="lazy"></a><figcaption><span class="day">06</span><span>Vintage</span></figcaption></figure>
+      <figure style="flex: 1.333 1 0"><a href="maps/d02.gif" class="open" data-title="02 · Lines" data-gallery='["maps/d02.gif"]'><img src="maps/d02.gif" alt="Day 02 map: Lines" loading="lazy"></a><figcaption><span class="day">02</span><span>Lines</span></figcaption></figure>
+      <figure style="flex: 2.405 1 0"><a href="maps/d03.jpg" class="open" data-title="03 · Polygons" data-gallery='["maps/d03.jpg"]'><img src="maps/d03.jpg" alt="Day 03 map: Polygons" loading="lazy"></a><figcaption><span class="day">03</span><span>Polygons</span></figcaption></figure>
+      <figure style="flex: 1.5 1 0"><a href="maps/d06.jpg" class="open" data-title="06 · Vintage" data-gallery='["maps/d06.jpg"]'><img src="maps/d06.jpg" alt="Day 06 map: Vintage" loading="lazy"></a><figcaption><span class="day">06</span><span>Vintage</span></figcaption></figure>
     </div>
     <div class="row">
-      <figure style="flex: 2.176 1 0"><a href="maps/d09.jpg" target="_blank"><img src="maps/d09.jpg" alt="Day 09 map: Rural" loading="lazy"></a><figcaption><span class="day">09</span><span>Rural</span></figcaption></figure>
-      <figure style="flex: 1.233 1 0"><a href="maps/d10.jpg" target="_blank"><img src="maps/d10.jpg" alt="Day 10 map: Prompting only" loading="lazy"></a><figcaption><span class="day">10</span><span>Prompting only</span></figcaption></figure>
-      <figure style="flex: 1.482 1 0"><a href="maps/d12.jpg" target="_blank"><img src="maps/d12.jpg" alt="Day 12 map: Power" loading="lazy"></a><figcaption><span class="day">12</span><span>Power</span></figcaption></figure>
+      <figure style="flex: 2.176 1 0"><a href="maps/d09.jpg" class="open" data-title="09 · Rural" data-gallery='["maps/d09.jpg", "maps/d09-2.jpg", "maps/d09-3.jpg"]'><img src="maps/d09.jpg" alt="Day 09 map: Rural" loading="lazy"></a><figcaption><span class="day">09</span><span>Rural</span><span class="more">+2</span></figcaption></figure>
+      <figure style="flex: 1.233 1 0"><a href="maps/d10.jpg" class="open" data-title="10 · Prompting only" data-gallery='["maps/d10.jpg"]'><img src="maps/d10.jpg" alt="Day 10 map: Prompting only" loading="lazy"></a><figcaption><span class="day">10</span><span>Prompting only</span></figcaption></figure>
+      <figure style="flex: 1.482 1 0"><a href="maps/d12.jpg" class="open" data-title="12 · Power" data-gallery='["maps/d12.jpg"]'><img src="maps/d12.jpg" alt="Day 12 map: Power" loading="lazy"></a><figcaption><span class="day">12</span><span>Power</span></figcaption></figure>
     </div>
     <div class="row">
-      <figure style="flex: 2.098 1 0"><a href="https://skyhub.alaska.gov/" target="_blank" rel="noopener"><img src="maps/d13.jpg" alt="Day 13 map: Interactions" loading="lazy"></a><figcaption><span class="day">13</span><span>Interactions</span></figcaption></figure>
-      <figure style="flex: 1.0 1 0"><a href="maps/d15.jpg" target="_blank"><img src="maps/d15.jpg" alt="Day 15 map: Inside out" loading="lazy"></a><figcaption><span class="day">15</span><span>Inside out</span></figcaption></figure>
-      <figure style="flex: 1.069 1 0"><a href="maps/d17.jpg" target="_blank"><img src="maps/d17.jpg" alt="Day 17 map: Light and dark" loading="lazy"></a><figcaption><span class="day">17</span><span>Light and dark</span></figcaption></figure>
-      <figure style="flex: 0.9165 1 0"><a href="maps/d23.jpg" target="_blank"><img src="maps/d23.jpg" alt="Day 23 map: Taste" loading="lazy"></a><figcaption><span class="day">23</span><span>Taste</span></figcaption></figure>
-      <figure style="flex: 1.294 1 0"><a href="maps/d24.jpg" target="_blank"><img src="maps/d24.jpg" alt="Day 24 map: Network" loading="lazy"></a><figcaption><span class="day">24</span><span>Network</span></figcaption></figure>
+      <figure style="flex: 2.098 1 0"><a href="https://skyhub.alaska.gov/" target="_blank" rel="noopener" aria-label="Day 13 map: Interactions (opens Skyhub Explorer)"><img src="maps/d13.jpg" alt="Day 13 map: Interactions" loading="lazy"></a><figcaption><span class="day">13</span><span>Interactions</span></figcaption></figure>
+      <figure style="flex: 1.0 1 0"><a href="maps/d15.jpg" class="open" data-title="15 · Inside out" data-gallery='["maps/d15.jpg"]'><img src="maps/d15.jpg" alt="Day 15 map: Inside out" loading="lazy"></a><figcaption><span class="day">15</span><span>Inside out</span></figcaption></figure>
+      <figure style="flex: 1.069 1 0"><a href="maps/d17.jpg" class="open" data-title="17 · Light and dark" data-gallery='["maps/d17.jpg", "maps/d17-2.jpg", "maps/d17-3.jpg"]'><img src="maps/d17.jpg" alt="Day 17 map: Light and dark" loading="lazy"></a><figcaption><span class="day">17</span><span>Light and dark</span><span class="more">+2</span></figcaption></figure>
+      <figure style="flex: 0.9165 1 0"><a href="maps/d23.jpg" class="open" data-title="23 · Taste" data-gallery='["maps/d23.jpg"]'><img src="maps/d23.jpg" alt="Day 23 map: Taste" loading="lazy"></a><figcaption><span class="day">23</span><span>Taste</span></figcaption></figure>
+      <figure style="flex: 1.294 1 0"><a href="maps/d24.jpg" class="open" data-title="24 · Network" data-gallery='["maps/d24.jpg"]'><img src="maps/d24.jpg" alt="Day 24 map: Network" loading="lazy"></a><figcaption><span class="day">24</span><span>Network</span></figcaption></figure>
     </div>
     <div class="row">
-      <figure style="flex: 1.0 1 0"><a href="maps/d25.jpg" target="_blank"><img src="maps/d25.jpg" alt="Day 25 map: Is this a map?" loading="lazy"></a><figcaption><span class="day">25</span><span>Is this a map?</span></figcaption></figure>
-      <figure style="flex: 1.5 1 0"><a href="maps/d26.jpg" target="_blank"><img src="maps/d26.jpg" alt="Day 26 map: Water" loading="lazy"></a><figcaption><span class="day">26</span><span>Water</span></figcaption></figure>
-      <figure style="flex: 1.294 1 0"><a href="maps/d28.jpg" target="_blank"><img src="maps/d28.jpg" alt="Day 28 map: Feeling" loading="lazy"></a><figcaption><span class="day">28</span><span>Feeling</span></figcaption></figure>
-      <figure style="flex: 1.4 1 0"><a href="maps/d29.jpg" target="_blank"><img src="maps/d29.jpg" alt="Day 29 map: Raster" loading="lazy"></a><figcaption><span class="day">29</span><span>Raster</span></figcaption></figure>
+      <figure style="flex: 1.0 1 0"><a href="maps/d25.jpg" class="open" data-title="25 · Is this a map?" data-gallery='["maps/d25.jpg"]'><img src="maps/d25.jpg" alt="Day 25 map: Is this a map?" loading="lazy"></a><figcaption><span class="day">25</span><span>Is this a map?</span></figcaption></figure>
+      <figure style="flex: 1.5 1 0"><a href="maps/d26.jpg" class="open" data-title="26 · Water" data-gallery='["maps/d26.jpg"]'><img src="maps/d26.jpg" alt="Day 26 map: Water" loading="lazy"></a><figcaption><span class="day">26</span><span>Water</span></figcaption></figure>
+      <figure style="flex: 1.294 1 0"><a href="maps/d28.jpg" class="open" data-title="28 · Feeling" data-gallery='["maps/d28.jpg"]'><img src="maps/d28.jpg" alt="Day 28 map: Feeling" loading="lazy"></a><figcaption><span class="day">28</span><span>Feeling</span></figcaption></figure>
+      <figure style="flex: 1.4 1 0"><a href="maps/d29.jpg" class="open" data-title="29 · Raster" data-gallery='["maps/d29.jpg"]'><img src="maps/d29.jpg" alt="Day 29 map: Raster" loading="lazy"></a><figcaption><span class="day">29</span><span>Raster</span></figcaption></figure>
     </div>
   </section>
-  <footer>Maps made for the <a href="https://30daymapchallenge.com/">#30DayMapChallenge</a>. Click any map to view it full size.</footer>
+  <footer>Maps made for the <a href="https://30daymapchallenge.com/">#30DayMapChallenge</a>. Click any map to view it full size; Rural and Light and dark have extra views.</footer>
 </main>
+<div class="lightbox" id="lb" role="dialog" aria-modal="true" aria-label="Map viewer">
+  <button class="lb-close" aria-label="Close"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  <button class="lb-prev" aria-label="Previous image"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  <img alt="">
+  <button class="lb-next" aria-label="Next image"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7-7 7" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  <div class="lb-bar"><span class="lb-title"></span><div class="lb-dots"></div></div>
+</div>
+<script>
+(() => {
+  const lb = document.getElementById('lb'), img = lb.querySelector('img'), title = lb.querySelector('.lb-title'),
+        dots = lb.querySelector('.lb-dots'), prev = lb.querySelector('.lb-prev'), next = lb.querySelector('.lb-next');
+  let set = [], i = 0, opener = null;
+  const show = () => {
+    img.src = set[i]; img.alt = title.textContent + (set.length > 1 ? ` (${i + 1} of ${set.length})` : '');
+    const multi = set.length > 1; prev.hidden = next.hidden = !multi;
+    dots.innerHTML = multi ? set.map((_, k) => `<span class="${k === i ? 'on' : ''}"></span>`).join('') : '';
+  };
+  document.querySelectorAll('a.open').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); opener = a; set = JSON.parse(a.dataset.gallery); i = 0;
+    const [d, ...t] = a.dataset.title.split(' · ');
+    title.innerHTML = `<span class="day">${d}</span> ${t.join(' · ')}`;
+    show(); lb.classList.add('on'); document.body.style.overflow = 'hidden'; lb.querySelector('.lb-close').focus();
+  }));
+  const close = () => { lb.classList.remove('on'); document.body.style.overflow = ''; if (opener) opener.focus(); };
+  const step = n => { if (set.length > 1) { i = (i + n + set.length) % set.length; show(); } };
+  lb.querySelector('.lb-close').onclick = close;
+  prev.onclick = () => step(-1); next.onclick = () => step(1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+})();
+</script>
 </body>
 </html>
